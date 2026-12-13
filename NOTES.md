@@ -13,10 +13,18 @@ v0.3, dated today, and commits nothing. -->
 
 ## Interface
 
+## Fixes
+
+# v0.2 · 2026-12-13
+
+## Gameplay
+
+- A build for Macs with Apple silicon, in the launcher and on the release page.
+
+## Interface
+
 - A panel of the controls, for the sub and its diver, opens at the first dive and on Enter when Enter has nothing else to do.
 - The hint reads ENTER: LOCK OUT THE DIVER when the diver can go out.
-
-## Fixes
 
 # v0.1 · 2026-12-03
 
