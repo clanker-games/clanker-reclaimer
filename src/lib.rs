@@ -231,6 +231,7 @@ impl World {
 impl Game for World {
     const NAME: &'static str = "reclaimer";
     const TITLE: &'static str = "Reclaimer";
+    const ICON: Option<&'static [u8]> = Some(include_bytes!("../icon.png"));
 
     /// Every file in `assets/`, by its path from that folder, embedded with
     /// `include_bytes!`. A test fails on a file there that this list leaves out.
