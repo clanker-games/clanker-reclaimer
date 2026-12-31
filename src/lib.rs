@@ -317,6 +317,12 @@ impl Game for World {
         self.tuning = tuning;
     }
 
+    /// The launcher's time played (the engine's A226) leaves out the payoff,
+    /// which stands until `start` with nothing played.
+    fn in_play(&self, _seat: u32) -> bool {
+        self.payoff.is_none()
+    }
+
     fn check_invariants(&self) -> Result<(), String> {
         let (cell_w, cell_h) = self.map.cell_size();
         let room = Rect::new(

@@ -2,6 +2,10 @@
 
 The milestones are in `design.md`. This is where the work stands.
 
+## Status, 2026-12-30
+
+**Time played, 2026-12-30**, at the user's word, "can we show time played for each game? i don't want just how long it was opened, because if i pause a game or i am in the menu, it should not count that as play time", and "Do the rest". The launcher shows it and the engine counts it, without its menu (the engine's A226). `Game::in_play` leaves out the payoff, which waits for `start`; the controls' panel is play, since the dive goes on under it. Test: `tests/dive.rs`.
+
 ## Status, 2026-12-02
 
 **A controls' panel, 2026-12-02**, at the user's word that nothing told them how to swap to the diver. The panel (`hud::controls`, `World::help`) lists each key and what it does, for the sub and its diver or, on the reef, the diver alone. It is up at the first dive, and comes back on a press of `start` where `start` does nothing else; any button closes it and still does what it does, so `start` with the sub still both closes it and locks out. The hint now reads `ENTER: LOCK OUT THE DIVER` when the sub is still and away from the barge, behind `TOO FAR FROM THE BAGS`, and `ENTER: CONTROLS` when it has nothing else to say. Tested headless (`tests/world.rs`).

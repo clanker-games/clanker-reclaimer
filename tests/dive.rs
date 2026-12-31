@@ -251,6 +251,28 @@ fn start_dives_again_with_the_bank_kept() {
 }
 
 #[test]
+fn the_payoff_is_no_time_played_and_the_next_dive_is() {
+    // From the sub, docked, and from the reef, by the diver at the ladder.
+    for (start, home) in [("dive", "up:60 wait:30"), ("reef", "wait:5")] {
+        let mut world = World::new(1, tuning(start));
+        assert!(world.help && world.in_play(0), "{start}: the panel is play");
+        drive(&mut world, home);
+        assert!(world.in_play(0), "{start}: the dive is play");
+        drive(&mut world, "start");
+        assert!(world.payoff.is_some(), "{start}: the dive ended");
+        assert!(!world.in_play(0));
+        drive(&mut world, "wait:60");
+        assert!(!world.in_play(0), "{start}: it stands until start");
+        drive(&mut world, "start");
+        assert!(world.payoff.is_none() && world.in_play(0));
+    }
+
+    // A dive that fails ends on the same screen.
+    let (world, _) = play(with_dive("dive", |dive| dive.tank = 40.0), "wait:1200");
+    assert!(world.payoff.is_some() && !world.in_play(0));
+}
+
+#[test]
 fn the_hint_warns_of_low_air_and_a_straining_hull() {
     let low = with_dive("dive", |dive| dive.low_air = 1.0);
     let (world, _) = play(low, "wait:5");
