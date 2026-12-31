@@ -153,6 +153,13 @@ fn beam(world: &World, d: &mut DrawList, pos: Vec2) {
 
 pub fn draw(world: &World, d: &mut DrawList) {
     let camera = camera(world);
+    room(world, d, camera);
+    hud::draw(world, d, camera);
+}
+
+/// The room and its light from `camera`, with no HUD: the frame's, and what the
+/// menu's porthole looks out on.
+pub fn room(world: &World, d: &mut DrawList, camera: Vec2) {
     let room_w = (world.map.width() * world.map.cell_size().0) as f32;
     let room_h = (world.map.height() * world.map.cell_size().1) as f32;
     let hook_y = y_of(world.hook_depth());
@@ -379,7 +386,6 @@ pub fn draw(world: &World, d: &mut DrawList) {
     }
 
     d.camera(vec2(0.0, 0.0));
-    hud::draw(world, d, camera);
 }
 
 /// Where the one working is, for the hose and the airlift's line.

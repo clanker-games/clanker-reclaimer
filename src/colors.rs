@@ -11,7 +11,10 @@ pub const WATER_4: Color = Color::hex(0x1f4f80);
 pub const WATER_5: Color = Color::hex(0x277394);
 pub const WATER_6: Color = Color::hex(0x3d9ea6);
 pub const WATER_7: Color = Color::hex(0x8fd3bd);
+pub const ROCK: Color = Color::hex(0x3a3d5c);
+pub const ROCK_MID: Color = Color::hex(0x5b6079);
 pub const ROCK_LIGHT: Color = Color::hex(0x878d99);
+pub const HULL_DARK: Color = Color::hex(0xa8472b);
 pub const HULL: Color = Color::hex(0xe58b2a);
 pub const HULL_LIGHT: Color = Color::hex(0xffd35c);
 pub const RUST_DARK: Color = Color::hex(0x5c2434);
@@ -24,12 +27,13 @@ pub const STONE_LIGHT: Color = Color::hex(0xf2e8d5);
 pub const SILT_DARK: Color = Color::hex(0x6b5a52);
 pub const SILT: Color = Color::hex(0xa18b6c);
 pub const SILT_LIGHT: Color = Color::hex(0xd6c394);
+pub const KELP_DARK: Color = Color::hex(0x1c4a3e);
 pub const KELP: Color = Color::hex(0x3c8a4e);
 pub const KELP_LIGHT: Color = Color::hex(0x9ad15c);
 pub const GLOW: Color = Color::hex(0x7df9ff);
 
 /// Every color above, with its name in the palette.
-pub const ALL: [(&str, Color); 24] = [
+pub const ALL: [(&str, Color); 28] = [
     ("ink", INK),
     ("foam", FOAM),
     ("water_2", WATER_2),
@@ -38,7 +42,10 @@ pub const ALL: [(&str, Color); 24] = [
     ("water_5", WATER_5),
     ("water_6", WATER_6),
     ("water_7", WATER_7),
+    ("rock", ROCK),
+    ("rock_mid", ROCK_MID),
     ("rock_light", ROCK_LIGHT),
+    ("hull_dark", HULL_DARK),
     ("hull", HULL),
     ("hull_light", HULL_LIGHT),
     ("rust_dark", RUST_DARK),
@@ -51,6 +58,7 @@ pub const ALL: [(&str, Color); 24] = [
     ("silt_dark", SILT_DARK),
     ("silt", SILT),
     ("silt_light", SILT_LIGHT),
+    ("kelp_dark", KELP_DARK),
     ("kelp", KELP),
     ("kelp_light", KELP_LIGHT),
     ("glow", GLOW),

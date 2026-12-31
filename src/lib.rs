@@ -21,6 +21,7 @@
 //! - `diver`: the diver, its tank, the lockout, the ladder and the hose.
 //! - `view`: the frame: the world and its lights.
 //! - `hud`: the readouts, the hint and the payoff screen, drawn unlit.
+//! - `menu`: the menu Esc opens, the sub's console.
 //! - `scenarios`: the starts, the game's own and those tests begin from.
 //! - `colors`: the palette's colors the code draws with.
 //! - `tuning`: the tuning's types, a table a system.
@@ -41,6 +42,7 @@ pub mod hud;
 pub mod life;
 pub mod lift;
 pub mod load;
+pub mod menu;
 pub mod relic;
 pub mod salvage;
 pub mod scenarios;
@@ -231,6 +233,7 @@ impl World {
 impl Game for World {
     const NAME: &'static str = "reclaimer";
     const TITLE: &'static str = "Reclaimer";
+    const MENU: MenuLook = menu::LOOK;
     const ICON: Option<&'static [u8]> = Some(include_bytes!("../icon.png"));
 
     /// Every file in `assets/`, by its path from that folder, embedded with
@@ -311,6 +314,10 @@ impl Game for World {
 
     fn draw(&self, d: &mut DrawList) {
         view::draw(self, d);
+    }
+
+    fn draw_menu(&self, _seat: u32, menu: &MenuView, d: &mut DrawList) {
+        menu::draw(self, menu, d);
     }
 
     fn set_tuning(&mut self, tuning: Tuning) {

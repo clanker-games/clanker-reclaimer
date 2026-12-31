@@ -13,6 +13,8 @@ v0.3, dated today, and commits nothing. -->
 
 ## Interface
 
+- The menu is the sub's own console: switches for its rows, the sea through its porthole, and dials for the air and the hull.
+
 ## Fixes
 
 # v0.4 · 2026-12-31

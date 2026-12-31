@@ -4,6 +4,8 @@ The milestones are in `design.md`. This is where the work stands.
 
 ## Status, 2026-12-30
 
+**The menu's own look, 2026-12-31**, at the user's word: he picked the sub's console from two mockups. `src/menu.rs` draws the menu Esc opens: its rows are switches, the sea is drawn again through a porthole with the sub or the diver in its middle (`view::room`, split from `view::draw`), two dials are the air and the hull, or the diver's while it is out, and a strip has the dive and the bank. `tests/menu.rs` checks it. Not seen in a real window yet.
+
 **Time played, 2026-12-30**, at the user's word, "can we show time played for each game? i don't want just how long it was opened, because if i pause a game or i am in the menu, it should not count that as play time", and "Do the rest". The launcher shows it and the engine counts it, without its menu (the engine's A226). `Game::in_play` leaves out the payoff, which waits for `start`; the controls' panel is play, since the dive goes on under it. Test: `tests/dive.rs`.
 
 ## Status, 2026-12-02
